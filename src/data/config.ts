@@ -9,9 +9,9 @@ export interface RobuxPackage {
 
 export const store = {
   name: "RbxKawaii",
-  whatsapp: "628XXXXXXXXXX", // ganti: format 62..., tanpa + atau spasi
+  whatsapp: "6285726576182",
   description: "Toko pemesanan Robux yang lucu dan ramah. Order dicek langsung oleh admin.",
-  instagram: "", // isi URL lengkap, kosongkan jika tidak ada
+  instagram: "",
   tiktok: "https://www.tiktok.com/@akubisajelasinkok",
 };
 
@@ -26,12 +26,13 @@ export const packages: RobuxPackage[] = [
   { id: "r5000", robux: 5000, price: 740000, badge: "HEMAT", available: true },
 ];
 
-// Pembayaran manual. Isi nomor, nama pemilik, dan gambar QRIS milikmu.
-// QRIS: taruh file di public/qris.png lalu isi image: "/qris.png".
+// Upload QRIS milik toko ke public/qris.webp, lalu gunakan path /qris.webp.
 export interface Payment { id: string; label: string; number: string; holder: string; image: string }
 
 export const payments: Payment[] = [
-  { id: "qris", label: "QRIS", number: "", holder: "", image: "" },
-  { id: "ewallet", label: "E-wallet (DANA)", number: "", holder: "", image: "" },
-  { id: "bank", label: "Transfer Bank (BCA)", number: "", holder: "", image: "" },
+  { id: "qris", label: "QRIS", number: "", holder: "SAHRUL ARI SETIAWAN", image: "/qris.webp" },
+  { id: "dana", label: "DANA", number: "085726576182", holder: "SAHRUL ARI SETIAWAN", image: "" },
+  { id: "gopay", label: "GoPay", number: "085726576182", holder: "SAHRUL ARI SETIAWAN", image: "" },
+  { id: "shopeepay", label: "ShopeePay", number: "085726576182", holder: "SAHRUL ARI SETIAWAN", image: "" },
+  { id: "bca", label: "Transfer Bank BCA", number: "2521617049", holder: "SAHRUL ARI SETIAWAN", image: "" },
 ];
