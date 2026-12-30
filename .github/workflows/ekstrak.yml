@@ -10,13 +10,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract uploaded project
         run: |
+          test -f "rbxkawaii (1).zip" || { echo "ZIP file not found in repository root"; exit 1; }
           unzip -q "rbxkawaii (1).zip" -d /tmp/project
+          test -d /tmp/project/rbxkawaii || { echo "Folder rbxkawaii not found inside ZIP"; find /tmp/project -maxdepth 2 -type d; exit 1; }
           cp -r /tmp/project/rbxkawaii/. .
           rm -f "rbxkawaii (1).zip"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install and validate
         run: |
           npm install
