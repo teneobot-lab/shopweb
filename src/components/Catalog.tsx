@@ -7,11 +7,11 @@ export default function Catalog({ onBuy }: { onBuy: (p: RobuxPackage) => void })
     <section id="paket">
       <h2>Daftar Robux</h2>
       <div className="grid grid-cols-2 gap-5 md:grid-cols-3">
-        {packages.map((p, i) => (
+        {packages.map((p) => (
           <motion.article key={p.id} whileHover={{ y: -6, rotate: -1 }} className="sticker flex flex-col overflow-hidden text-center">
             <span className="h-8 bg-candy py-1 text-sm font-extrabold text-white">{p.badge ?? "Robux"}</span>
             <div className="bg-plum p-3 text-white">
-              <img src={i % 2 ? "/keren.webp" : "/tawa.webp"} alt="" className="mx-auto h-20 object-contain" />
+              <img src="/robux-item.svg" alt="Ikon koin Robux" className="mx-auto h-20 w-20 object-contain" />
               <h3 className="font-display text-3xl">{p.robux.toLocaleString("id-ID")}</h3>
               <p className="text-sm">Robux</p>
             </div>
