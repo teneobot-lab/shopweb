@@ -7,6 +7,7 @@ export interface Order {
   method: string;
   link: string;
   note: string;
+  payment: string;
 }
 
 export const rupiah = (n: number) =>
@@ -24,6 +25,7 @@ Username Roblox: ${o.username}
 Paket: ${o.packageName}
 Harga: ${o.price}
 Metode pengiriman: ${o.method}
+Pembayaran: ${o.payment}
 Link profil: ${o.link || "-"}
 Catatan: ${o.note || "-"}
 

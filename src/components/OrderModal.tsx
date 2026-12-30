@@ -1,8 +1,9 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { X } from "lucide-react";
-import { deliveryMethods, packages, type RobuxPackage } from "../data/config";
+import { deliveryMethods, packages, payments, type RobuxPackage } from "../data/config";
 import { orderMessage, rupiah, type Order } from "../utils/order";
+import PayInfo from "./PayInfo";
 import WaButton from "./WaButton";
 
 interface Props { initial: RobuxPackage; onClose: () => void; toast: (m: string) => void }
@@ -12,6 +13,7 @@ export default function OrderModal({ initial, onClose, toast }: Props) {
   const [username, setUsername] = useState("");
   const [link, setLink] = useState("");
   const [method, setMethod] = useState(deliveryMethods[0]);
+  const [payId, setPayId] = useState(payments[0].id);
   const [note, setNote] = useState("");
   const [error, setError] = useState("");
   const [confirm, setConfirm] = useState(false);
@@ -24,7 +26,9 @@ export default function OrderModal({ initial, onClose, toast }: Props) {
   }, [onClose]);
 
   const pkg = packages.find((p) => p.id === id && p.available);
+  const pay = payments.find((p) => p.id === payId) ?? payments[0];
   const order: Order = {
+    payment: pay.label,
     username: username.trim(), link: link.trim(), note: note.trim(), method,
     packageName: pkg ? `${pkg.robux.toLocaleString("id-ID")} Robux` : "",
     price: pkg ? rupiah(pkg.price) : "",
@@ -61,6 +65,11 @@ export default function OrderModal({ initial, onClose, toast }: Props) {
                 {deliveryMethods.map((m) => <option key={m}>{m}</option>)}
               </select>
             </label>
+            <label>Pembayaran
+              <select className="field" value={payId} onChange={(e) => setPayId(e.target.value)}>
+                {payments.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+              </select>
+            </label>
             <label>Catatan (opsional)<textarea className="field" value={note} maxLength={300} onChange={(e) => setNote(e.target.value)} /></label>
             {error && <p role="alert" className="text-red-700">{error}</p>}
             <p className="font-normal">Jangan tulis password, cookie, atau token akunmu di mana pun.</p>
@@ -69,7 +78,8 @@ export default function OrderModal({ initial, onClose, toast }: Props) {
         ) : (
           <div>
             <pre className="whitespace-pre-wrap break-words rounded-2xl bg-sky2 p-4 font-sans text-sm">{orderMessage(order)}</pre>
-            <p className="my-3 text-sm">Pesanan belum dibayar atau diproses sampai admin mengonfirmasi.</p>
+            <div className="my-3 rounded-2xl border-2 border-candy p-3"><p className="font-extrabold">{pay.label}: {order.price}</p><PayInfo pay={pay} toast={toast} /></div>
+            <p className="my-3 text-sm">Tanyakan stok sebelum transfer, lalu lampirkan bukti bayar di chat. Pesanan belum dibayar atau diproses sampai admin mengonfirmasi.</p>
             <div className="flex gap-3">
               <button className="btn-soft flex-1" onClick={() => setConfirm(false)}>Ubah</button>
               <WaButton className="btn-main flex-1" text={orderMessage(order)} onError={toast}

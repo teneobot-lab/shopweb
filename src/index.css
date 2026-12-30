@@ -2,11 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 html { scroll-behavior: smooth; }
-body { @apply bg-white font-sans text-plum overflow-x-hidden; }
+body { @apply bg-sky2 font-sans text-plum overflow-x-hidden; }
 section { @apply mx-auto max-w-5xl px-4 py-12 scroll-mt-16; }
-h2 { @apply mb-6 font-display text-3xl font-bold; }
+h2 { @apply mb-6 inline-block -rotate-1 rounded-2xl border-4 border-white bg-plum px-5 py-2 font-display text-2xl text-white; box-shadow: 0 0 0 3px #1247e6, 6px 7px 0 3px #0d1430; }
+h2 + * { clear: both; }
+.sticker { @apply rounded-3xl border-4 border-white bg-white; box-shadow: 0 0 0 3px #1247e6, 5px 6px 0 3px #0d1430; }
 .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 font-extrabold transition active:scale-95; }
-.btn-main { @apply btn bg-candy text-white hover:brightness-110; }
+.btn-main { @apply btn border-2 border-white bg-candy text-white hover:brightness-110; box-shadow: 0 4px 0 #0d1430; }
 .btn-soft { @apply btn bg-lilac text-plum hover:bg-petal; }
 .field { @apply mt-1 w-full rounded-xl border-2 border-lilac bg-white p-3 font-normal; }
 :focus-visible { outline: 3px solid #7c4dff; outline-offset: 2px; }

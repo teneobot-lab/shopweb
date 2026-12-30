@@ -2,7 +2,7 @@ import { MessageCircle } from "lucide-react";
 import { store } from "../data/config";
 import WaButton from "./WaButton";
 
-const links = [["#home", "Home"], ["#paket", "Daftar Robux"], ["#cara", "Cara Order"], ["#faq", "FAQ"]];
+const links = [["#home", "Home"], ["#paket", "Daftar Robux"], ["#cara", "Order"], ["#bayar", "Bayar"], ["#faq", "FAQ"]];
 
 export default function Navbar({ onError }: { onError: (m: string) => void }) {
   return (

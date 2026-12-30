@@ -1,7 +1,7 @@
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: { extend: {
-    colors: { plum: "#3d2a5c", candy: "#c2337a", petal: "#ffd6e8", lilac: "#e4d9ff", sky2: "#d3ecff" },
-    fontFamily: { sans: ["Nunito", "system-ui", "sans-serif"], display: ["Fredoka", "Nunito", "sans-serif"] },
+    colors: { plum: "#0d1430", candy: "#1247e6", petal: "#ffffff", lilac: "#bcd2ff", sky2: "#e8f0ff" },
+    fontFamily: { sans: ["Nunito", "system-ui", "sans-serif"], display: ["Lilita One", "Nunito", "sans-serif"] },
   } },
 };

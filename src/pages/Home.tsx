@@ -6,6 +6,7 @@ import Hero from "../components/Hero";
 import Info from "../components/Info";
 import Navbar from "../components/Navbar";
 import OrderModal from "../components/OrderModal";
+import Payments from "../components/Payments";
 import WaButton from "../components/WaButton";
 import type { RobuxPackage } from "../data/config";
 import { useToast } from "../hooks/useToast";
@@ -17,7 +18,7 @@ export default function Home() {
   return (
     <>
       <Navbar onError={show} />
-      <main><Hero onError={show} /><Catalog onBuy={setSelected} /><Info /></main>
+      <main><Hero onError={show} /><Catalog onBuy={setSelected} /><Info /><Payments toast={show} /></main>
       <Footer onError={show} />
       <WaButton className="btn fixed bottom-4 right-4 z-10 h-14 w-14 bg-green-700 px-0 text-white shadow-xl" label="Chat admin di WhatsApp" onError={show}>
         <MessageCircle />

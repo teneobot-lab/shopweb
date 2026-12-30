@@ -2,7 +2,7 @@ export const steps = [
   "Pilih paket Robux",
   "Masukkan username Roblox",
   "Kirim pesanan ke WhatsApp",
-  "Admin konfirmasi pembayaran dan proses pengiriman",
+  "Bayar via QRIS, e-wallet, atau bank, lalu admin cek dan kirim",
 ];
 
 export const faqs: [string, string][] = [
