@@ -9,7 +9,7 @@ export interface RobuxPackage {
 
 export const store = {
   name: "RbxKawaii",
-  whatsapp: "628XXXXXXXXXX", // ganti: format 62..., tanpa + atau spasi
+  whatsapp: "6285726576182", // ganti: format 62..., tanpa + atau spasi
   description: "Toko pemesanan Robux yang lucu dan ramah. Order dicek langsung oleh admin.",
   instagram: "", // isi URL lengkap, kosongkan jika tidak ada
   tiktok: "",
